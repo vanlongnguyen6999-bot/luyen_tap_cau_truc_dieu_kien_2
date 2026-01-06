@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Nhập vào một số nguyên bất kì: <input type = "number" id = "a"></p>
+    <button onclick = "check()">Check</button>
+    <p id = "result"></p>
+    <script>
+        function check(){
+        let a = Number(document.getElementById("a").value);
+        let s = document.getElementById("result");
+        if(a > 0 && a < 120 && (a % 1) == 0){
+            s.innerText = "Số vừa nhập là tuổi của một người";
+        }
+        else{
+            s.innerText = "Số vừa nhập không phải tuổi của 1 người";
+        }
+        }
+    </script>
+</body>
+</html>

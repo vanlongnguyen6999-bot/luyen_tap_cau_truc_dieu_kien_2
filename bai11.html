@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: "Times New Roman", serif;
+        }
+        table{
+            border-collapse: collapse;
+            margin: auto;
+        }
+        table, th, td{
+            border: 1px solid black;
+            text-align: center;
+        }
+        td,tr{
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <p>Biểu thuế thu nhập cá nhân hiện hành</p>
+<table>
+        <tr>
+        <td>Bậc</td>
+        <td>Thu nhập tính thuế / tháng(triệu đồng)</td>
+        <td>Thuế suất</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>&le; 5</td>
+        <td>5%</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>>5-10</td>
+        <td>10%</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>>10-18</td>
+        <td>15%</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>>18-32</td>
+        <td>20%</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>>32-52</td>
+        <td>25%</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>>52-80</td>
+        <td>30%</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>>80</td>
+        <td>35%</td>
+    </tr>
+</table>
+<div>
+    <p>Lương: <input type = "number" id = "thunhap"></p>
+    <br>
+    <p>Số người phụ thuộc: <input type = "number" id = "songuoiphuthuoc"></p>
+</div>
+<button onclick = "tinh()">Tính</button>
+<p id = "result"></p>
+<script>
+    function tinh(){
+        let luong = Number(document.getElementById("thunhap").value);
+        let songuoi = Number(document.getElementById("songuoiphuthuoc").value);
+        let s = document.getElementById("result");
+        let giamTruBanThan = 11000000;
+        let giamTruPhuThuoc = 4400000;
+        let thuNhapTinhThue = luong - giamTruBanThan - songuoi*giamTruPhuThuoc;
+        if(thuNhapTinhThue <= 0){
+            s.innerText = "Phải nộp : " + 0 + " đồng";
+        }
+        let thue = 0;
+        if (thuNhapTinhThue <= 5000000) {
+        thue = thuNhapTinhThue * 0.05;
+    }
+    else if (thuNhapTinhThue <= 10000000) {
+        thue = 5000000 * 0.05 + (thuNhapTinhThue - 5000000) * 0.10;
+    } else if (thuNhapTinhThue <= 18000000) {
+        thue = 5000000 * 0.05 + 5000000 * 0.10 + (thuNhapTinhThue - 10000000) * 0.15;
+    } else if (thuNhapTinhThue <= 32000000) {
+        thue = 5000000 * 0.05 + 5000000 * 0.10 + 8000000 * 0.15 + (thuNhapTinhThue - 18000000) * 0.20;
+    } else if (thuNhapTinhThue <= 52000000) {
+        thue = 5000000 * 0.05 + 5000000 * 0.10 + 8000000 * 0.15 + 14000000 * 0.20 + (thuNhapTinhThue - 32000000) * 0.25;
+    } else if (thuNhapTinhThue <= 80000000) {
+        thue = 5000000 * 0.05 + 5000000 * 0.10 + 8000000 * 0.15 + 14000000 * 0.20 + 20000000 * 0.25 + (thuNhapTinhThue - 52000000) * 0.30;
+    } else {
+        thue = 5000000 * 0.05 + 5000000 * 0.10 + 8000000 * 0.15 + 14000000 * 0.20 + 20000000 * 0.25 + 28000000 * 0.30 + (thuNhapTinhThue - 80000000) * 0.35;
+    }
+    s.innerText = "Phải nộp: " + thue.toLocaleString("vi-VN") + " đồng";
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <input id = "dai" type = "number" placeholder = "Nhập chiều dài hình chữ nhật">
+        <br>
+        <input id = "rong" type = "number" placeholder = "Nhập chiều rộng hình chữ nhật">
+        <br>
+        <button onclick = "tinhDienTich()">Tính diện tích hình chữ nhật</button>
+    </div>
+    <p id = "result">Kết quả: </p>
+    <script>
+        function tinhDienTich(){
+            let a = Number(document.getElementById("dai").value);
+            let b = Number(document.getElementById("rong").value);
+            let s = document.getElementById("result");
+            if(a <= 0 || b <= 0){
+                alert("Số liệu không hợp lệ");
+                return;
+            }
+            if(a <= b){
+                alert("Chiều dài phải lớn hơn chiều rộng");
+                return;
+            }
+            else{
+                s.innerText = "Kết quả: " + a*b;
+            }
+        }
+    </script>    
+</body>
+</html>

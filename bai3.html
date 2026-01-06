@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type = "number" id = "canh" placehorder = "Nhập độ dài cạnh hình vuông">
+    <button onclick = "tinhDienTich()">Diện tích hình vuông với cạnh vừa nhập</button>
+    <p id = "result">Kết quả: </p>
+    <script>
+        function tinhDienTich(){
+            let a = parseFloat(document.getElementById("canh").value);
+            let result = document.getElementById("result");
+            if(a <= 0) result.innerText = "Độ dài cạnh không hợp lệ";
+            else{
+                let s = a * a;
+                result.innerText = "Kết quả: " + s;
+            }
+        }
+    </script>
+</body>
+</html>

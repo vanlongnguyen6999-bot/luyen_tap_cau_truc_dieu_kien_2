@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <p>Nhập độ dài cạnh góc vuông thứ nhất: <input id = "canh1" type = "number"></p>
+        <br>
+        <p>Nhập độ dài cạnh góc vuông thứ hai: <input id = "canh2" type = "number"></p>
+        <br>
+    </div>
+    <button onclick = "tinhDienTich()">Tính diện tích tam giác vuông</button>
+    <p id= "result">Kết quả: </p>
+    <script>
+        function tinhDienTich(){
+            let a = Number(document.getElementById("canh1").value);
+            let b = Number(document.getElementById("canh2").value);
+            let s = document.getElementById("result");
+            if(a <= 0 || b <= 0){
+                alert("Số liệu không hợp lệ");
+                return;
+            }
+            else{
+                s.innerText = "Kết quả: " + a * b / 2;
+            }
+        }
+    </script>
+</body>
+</html>

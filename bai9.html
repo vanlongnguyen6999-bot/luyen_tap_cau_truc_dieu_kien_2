@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <p>Nhập số thứ nhất: <input id = "a" type = "number"></p>
+        <br>
+        <p>Nhập số thứ hai: <input id = "b" type = "number"></p>
+        <br>
+        <p>Nhập số thứ ba: <input id = "c" type = "number"></p>
+    </div>
+    <button onclick = "check()">Check</button>
+    <p id = "result"></p>
+    <script>
+        function check(){
+            let a = Number(document.getElementById("a").value);
+            let b = Number(document.getElementById("b").value);
+            let c = Number(document.getElementById("c").value);
+            let s = document.getElementById("result");
+            if(a > 0 && b > 0 && c > 0 && a + b > c && b + c > a && a + c > b){
+                s.innerText = "Các số vừa nhập là độ dài ba cạnh của 1 tam giác";
+                return;
+            }
+            else{
+                s.innerText = "Các số vừa nhập không phải độ dài ba cạnh của 1 tam giác";
+                return;
+            }
+        }
+    </script>
+</body>
+</html>

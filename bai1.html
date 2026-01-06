@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: "Times New Roman", serif;
+            text-align: center;
+        }
+        button{
+            color: blue;
+            background-color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <input id = "do" placeholder = "Nhập số liệu">
+    <br>
+    <div>
+        <button onclick = "CtoF()">Chuyển độ C sang độ F</button>
+        <button onclick = "FtoC()">Chuyển độ F sang độ C</button>
+    </div>
+    <p id = "result">Kết quả</p>
+    <script>
+        function CtoF(){
+            let a = parseFloat(document.getElementById("do").value);
+            let result = (a * 9 / 5) + 32;
+            document.getElementById("result").innerText = "Kết quả: " + result;
+        }
+        function FtoC(){
+            let a = parseFloat(document.getElementById("do").value);
+            let result = (a - 32) * 5 / 9;
+            document.getElementById("result").innerText = "Kết quả: " + result;
+        }
+    </script>
+</body>
+</html>

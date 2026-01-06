@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: "Times New Roman", serif;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <p>Số tiền ban đầu(đồng): <input type = "number" id = "tien"></p>
+        <p>Số tháng cho vay: <input type = "number" id = "thang"></p>
+        <p>Lãi suất(%): <input type = "number" id = "lai"></p>
+    </div>
+    <button onclick = "tinhlai()">Tính lãi</button>
+    <p id = "result"></p>
+    <script>
+        function tinhlai(){
+            let a = Number(document.getElementById("tien").value);
+            let n = Number(document.getElementById("thang").value);
+            let r = Number(document.getElementById("lai").value);
+            let s = document.getElementById("result");
+            let tongtien = a * Math.pow(1 + r/100, n);
+            s.innerText = "Tổng số tiền phải trả: " + tongtien.toLocaleString("vi-VN") + " đồng";
+        }
+    </script>
+</body>
+</html>

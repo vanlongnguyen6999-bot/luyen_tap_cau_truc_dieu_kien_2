@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: "Times New Roman", serif;
+        }
+        table{
+            border-collapse: collapse;
+            margin: auto
+        }
+        table, th, td{
+            border: 1px solid black;
+            text-align: center;
+        }
+        td,tr{
+            padding: 8px;
+        }
+        #bang{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <p>Giá bán lẻ điện sinh hoạt</p>
+    <table id = "bang">
+        <tr>
+            <td>STT</td>
+            <td>Số điện(kWh)</td>
+            <td>Giá(đồng/kWh)</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>0-50</td>
+            <td>1.806</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>51-100</td>
+            <td>1.866</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>101-200</td>
+            <td>2.167</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>201-300</td>
+            <td>2.729</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>301-400</td>
+            <td>3.050</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Từ 401 trở lên</td>
+            <td>3.151</td>
+        </tr>
+    </table>
+    <p>Nhập số điện của bạn sử dụng: <input type = "number" id = "so"></p>
+    <button onclick = "tinhTien()">Tính tiền</button>
+    <p id = "result"></p>
+    <script>
+        function tinhTien(){
+            let tien = 0;
+            let a = Number(document.getElementById('so').value);
+            if (a <= 0 || isNaN(a)) {
+                document.getElementById("result").innerText ="Vui lòng nhập số điện hợp lệ (> 0)";
+                return;
+            }
+            if(a <= 50){
+                tien = a * 1806;
+            }
+            else if(a <= 100){
+                tien = 50 * 1806 + 1866*(a - 50);
+            }
+            else if(a <= 200){
+                tien = 50 * 1806 + 50 * 1866 + (a - 100) * 2167
+            }
+            else if(a <= 300){
+                tien = 50 * 1806 + 50 * 1866 + 100 * 2167 + (a - 200) * 2729;
+            }
+            else if(a <= 400){
+                tien = 50 * 1806 + 50 * 1866 + 100 * 2167 + 100 * 2729 + (a - 300) * 3050;
+            }
+            else{
+                tien = 50 * 1806 + 50 * 1866 + 100 * 2167 + 100 * 2729 + 100 * 3050 + (a - 400) * 3151;
+            }
+            document.getElementById("result").innerText = "Số tiền bạn phải trả là: " + tien.toLocaleString("vi-VN") + " đồng";
+        }
+    </script>
+</body>
+</html>

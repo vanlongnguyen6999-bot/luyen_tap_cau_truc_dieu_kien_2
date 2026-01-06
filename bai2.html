@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: "Times New Roman", serif;
+            text-align: center;
+        }
+        button{
+            color: blue;
+            background-color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <input id = "so" placeholder = "Nhập số liệu">
+    <br>
+    <div>
+        <button onclick = "MtoF()">Chuyển đổi mét sang feet</button>
+        <button onclick = "FtoM()">Chuyển độ feet sang mét</button>
+    </div>
+    <p id = "result">Kết quả</p>
+    <script>
+        function MtoF(){
+            let a = parseFloat(document.getElementById("so").value);
+            let result = a * 3.2808;
+            document.getElementById("result").innerText = "Kết quả: " + result;
+        }
+        function FtoM(){
+            let a = parseFloat(document.getElementById("so").value);
+            let result = a / 3.2808;
+            document.getElementById("result").innerText = "Kết quả: " + result;
+        }
+    </script>
+</body>
+</html>
